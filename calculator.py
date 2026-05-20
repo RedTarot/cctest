@@ -90,7 +90,7 @@ def main():
                     print(f"错误: {e}")
                 break
         else:
-            print("错误: 不支持的运算")
+            print("错误: 不支持的运算，支持 + - * / ** % sqrt log")
 
 
 if __name__ == "__main__":
