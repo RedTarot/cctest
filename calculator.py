@@ -11,7 +11,7 @@ def main():
     memory = 0
 
     print("=" * 30)
-    print("  简易计算器 v2.0")
+    print("  简易计算器 v3.0")
     print("=" * 30)
     print("操作: +  -  *  /  **  %  sqrt  log")
     print("命令: history  clear  M+  MR  MC  q(退出)")
