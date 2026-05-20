@@ -7,11 +7,13 @@ from math_ops import add, subtract, multiply, divide, power, modulo, sqrt, logar
 
 
 def main():
+    history = []
+
     print("=" * 30)
     print("  简易计算器 v2.0")
     print("=" * 30)
     print("操作: +  -  *  /  **  %  sqrt  log")
-    print("输入 'q' 退出")
+    print("命令: history(查看历史)  clear(清空历史)  q(退出)")
     print("例: 3+5, 2**8, sqrt 16, log 100")
     print("-" * 30)
 
@@ -23,6 +25,20 @@ def main():
         if not expr:
             continue
 
+        if expr.lower() == 'history':
+            if history:
+                print("计算历史:")
+                for i, entry in enumerate(history, 1):
+                    print(f"  {i}. {entry}")
+            else:
+                print("(暂无历史记录)")
+            continue
+
+        if expr.lower() == 'clear':
+            history.clear()
+            print("历史记录已清空")
+            continue
+
         # 处理 sqrt（单目运算）
         if expr.lower().startswith("sqrt"):
             try:
@@ -30,7 +46,9 @@ def main():
                 result = sqrt(a)
                 if result == int(result):
                     result = int(result)
+                record = f"sqrt({a}) = {result}"
                 print(f"结果: {result}")
+                history.append(record)
             except ValueError as e:
                 print(f"错误: {e}")
             continue
@@ -44,7 +62,12 @@ def main():
                 result = logarithm(a, base)
                 if result == int(result):
                     result = int(result)
+                record = f"log{a}"
+                if base != 10:
+                    record = f"log{a}(base={base})"
+                record += f" = {result}"
                 print(f"结果: {result}")
+                history.append(record)
             except (ValueError, IndexError) as e:
                 print(f"错误: {e}")
             continue
@@ -60,12 +83,14 @@ def main():
                     result = func(a, b)
                     if result == int(result):
                         result = int(result)
+                    record = f"{a} {op} {b} = {result}"
                     print(f"结果: {result}")
+                    history.append(record)
                 except ValueError as e:
                     print(f"错误: {e}")
                 break
         else:
-            print("错误: 不支持的运算，请使用 + - * / ** % sqrt")
+            print("错误: 不支持的运算")
 
 
 if __name__ == "__main__":
