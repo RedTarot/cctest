@@ -8,12 +8,13 @@ from math_ops import add, subtract, multiply, divide, power, modulo, sqrt, logar
 
 def main():
     history = []
+    memory = 0
 
     print("=" * 30)
     print("  简易计算器 v2.0")
     print("=" * 30)
     print("操作: +  -  *  /  **  %  sqrt  log")
-    print("命令: history(查看历史)  clear(清空历史)  q(退出)")
+    print("命令: history  clear  M+  MR  MC  q(退出)")
     print("例: 3+5, 2**8, sqrt 16, log 100")
     print("-" * 30)
 
@@ -37,6 +38,26 @@ def main():
         if expr.lower() == 'clear':
             history.clear()
             print("历史记录已清空")
+            continue
+
+        # 记忆功能
+        if expr.upper() == 'M+':
+            if history:
+                memory = history[-1].split(" = ")[-1]
+                try:
+                    memory = float(memory)
+                except ValueError:
+                    pass
+            print(f"已存储: {memory}")
+            continue
+
+        if expr.upper() == 'MR':
+            print(f"记忆值: {memory}")
+            continue
+
+        if expr.upper() == 'MC':
+            memory = 0
+            print("记忆已清零")
             continue
 
         # 处理 sqrt（单目运算）
