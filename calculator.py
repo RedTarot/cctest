@@ -3,7 +3,7 @@
 支持：加(+)、减(-)、乘(*)、除(/)、乘方(**)、取模(%)、开方(sqrt)
 """
 
-from utils import add, subtract, multiply, divide, power, modulo, sqrt
+from math_ops import add, subtract, multiply, divide, power, modulo, sqrt
 
 
 def main():
